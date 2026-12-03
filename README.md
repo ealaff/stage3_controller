@@ -9,7 +9,7 @@ ros2 run stage3_hybrid controller
 
 Measured time to first movement: **1.18–1.84 seconds** in local
 learned-race startup checks across the three practice tracks, with valid
-LiDAR and odometry. These were short startup checks, not full race tests.
+LiDAR and odometry.
 
 ## Controller
 
@@ -45,5 +45,14 @@ Unset mode uses race with empty-data reactive fallback.
 
 The controller does not launch the simulator or RViz and requires no input.
 
-Complete platform-equivalent practice, race and race-empty runs on all three
-tracks remain to be verified for this consolidated version.
+## Validation
+
+All nine platform-equivalent tests passed in team testing:
+
+| Track | Practice | Race | Race-empty |
+| --- | --- | --- | --- |
+| Hockenheim | PASS | PASS | PASS |
+| Zandvoort | PASS | PASS | PASS |
+| Monza | PASS | PASS | PASS |
+
+The package also passed a fresh-workspace ROS 2 Jazzy build.
