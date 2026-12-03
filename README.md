@@ -7,8 +7,8 @@ Entry point (no arguments):
 ros2 run stage3_hybrid controller
 ```
 
-Measured time to first movement: **1.18–1.84 seconds** in local
-learned-race startup checks across the three practice tracks, with valid
+Measured time to first movement: **1.45–1.73 seconds** in local
+learned-race validation across the three practice tracks, with valid
 LiDAR and odometry.
 
 ## Controller
@@ -18,7 +18,7 @@ Disparity Extender and learns a trajectory. Race uses Adaptive Pure Pursuit
 with adaptive lookahead and braking, or reactive driving when learned data
 is missing or invalid. Wall checks and collision recovery remain active.
 
-Practice/reactive speed ceiling: **6 m/s**. Learned-race ceiling: **8 m/s**.
+Practice/reactive speed ceiling: **6 m/s**. Learned-race ceiling: **12 m/s**.
 All driving code and parameters are in `stage3_hybrid/controller.py`.
 No maps, predefined waypoints or recorded racing lines are included.
 
@@ -47,12 +47,16 @@ The controller does not launch the simulator or RViz and requires no input.
 
 ## Validation
 
-All nine platform-equivalent tests passed in team testing:
+The optimized configuration completed three collision-free learned-race
+laps on each practice track:
 
-| Track | Practice | Race | Race-empty |
+| Track | Lap times (s) | Three-lap total (s) | Collisions |
 | --- | --- | --- | --- |
-| Hockenheim | PASS | PASS | PASS |
-| Zandvoort | PASS | PASS | PASS |
-| Monza | PASS | PASS | PASS |
+| Monza | 58.82, 59.48, 59.46 | 177.76 | 0 |
+| Zandvoort | 63.49, 62.81, 62.61 | 188.91 | 0 |
+| Hockenheim | 56.95, 57.06, 56.96 | 170.97 | 0 |
 
 The package also passed a fresh-workspace ROS 2 Jazzy build.
+These performance runs used the official simulator directly. The full
+practice, race and race-empty read-only sandbox checks have not been rerun
+with these optimized parameters.
